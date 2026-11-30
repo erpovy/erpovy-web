@@ -1,5 +1,20 @@
 # Erpovy Web — cPanel dağıtımı
 
+## Otomatik dağıtım (önerilen)
+
+`main` dalına yapılan her push, `.github/workflows/deploy.yml` iş akışını çalıştırır: `npm ci`, `npm run lint`, `npm run build` ve ardından `out/` klasörünü FTPS ile `public_html/` içine senkronlar. Yalnızca değişen dosyalar yüklenir. Elle çalıştırmak için GitHub > Actions > Deploy to cPanel > Run workflow.
+
+Gerekli GitHub secret'ları (Settings > Secrets and variables > Actions):
+
+- `FTP_SERVER`: FTP sunucusu (ör. `ftp.erpovy.com`)
+- `FTP_USERNAME`: cPanel FTP kullanıcı adı
+- `FTP_PASSWORD`: FTP şifresi
+- `FTP_SERVER_DIR` (isteğe bağlı): varsayılan `./public_html/`. FTP hesabı doğrudan belge köküne açılıyorsa `./` yapın.
+
+Secret'lar eksikse build yine çalışır, yükleme atlanır.
+
+## Elle dağıtım
+
 Bu proje `output: "export"` ile statik site üretir. Canlı ortam PHP destekli cPanel hosting kullanır.
 
 1. Bağımlılıkları `npm ci` ile yükleyin.
