@@ -13,6 +13,13 @@ export const siteConfig = {
   logoWhite: "/brand/logo-white.png",
   favicon: "/brand/favicon.png",
   socialOg: "/og/erpovy-og.png",
+  email: "info@erpovy.com",
+  telephone: "+905324047181",
+  telephoneDisplay: "+90 532 404 71 81",
+  sameAs: [
+    "https://www.facebook.com/artovy",
+    "https://www.instagram.com/artovytasarimofisi/",
+  ],
   navLinks: [
     { label: "Ürün", href: "#urun" },
     { label: "Modüller", href: "#moduller" },

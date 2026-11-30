@@ -75,7 +75,7 @@
 .filters button span { font-size: 9px; }
 .asideNote { border-top: 1px solid #d5dfd9; padding: 30px 12px; margin-top: 28px; }
 .asideNote > svg { color: #54887e; }
-.asideNote h3 { font-size: 17px; font-weight: 550; margin: 18px 0 10px; }
+.asideNote h2 { font-size: 17px; font-weight: 550; margin: 18px 0 10px; }
 .asideNote p { font-size: 11px; line-height: 1.9; color: #65717b; }
 .asideNote a { display: flex; align-items: center; gap: 15px; font-size: 10px; font-weight: 550; margin-top: 20px; }
 .search { display: flex; align-items: center; gap: 13px; padding: 14px 17px; border: 1px solid #cbd7d0; border-radius: 5px; color: #65717b; background: #fff; }
@@ -179,3 +179,19 @@
 .hero h1 { font-size: 34px; letter-spacing: -1.4px; }.heroGrid > p { font-size: 12px; }.eyebrow { font-size: 8px; }.features { grid-template-columns: 1fr; }.sectionHead { display: block; }.sectionHead p { margin-top: 20px; }.moduleGrid { grid-template-columns: 1fr; }.moduleCard { padding: 23px; }.sectorMenu { grid-template-columns: 1fr; }.sectorMenu strong { font-size: 15px; }.sectorDetail { padding: 25px; }.sectorDetail h2 { font-size: 27px; }.sectorDetail .primary { width: 100%; font-size: 10px; gap: 10px; }.formPanel { padding: 24px 20px; }.formGrid { grid-template-columns: 1fr; }.process { grid-template-columns: 1fr; gap: 0; }.process > div { gap: 20px; }.formAside h2 { font-size: 29px; }.formPanel h2 { font-size: 24px; }.manifesto { padding: 30px; }.manifesto h2 { font-size: 32px; }.valueGrid { grid-template-columns: 1fr; }.valueGrid article { padding: 27px 0; border-right: 0!important; }.questions summary { font-size: 12px; }.closing h2 { font-size: 28px; }.legalNav { gap: 16px; }.legalBody h2 { font-size: 19px; }.legalBody p, .legalBody li { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .page * { transition: none!important; } }
+
+/* Quick answers: question headings + short answers under the hero */
+.answers { padding: 10px 0 0; }
+.answerGrid { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid #d5dfd9; }
+.answerGrid article { padding: 28px 28px 26px 0; border-bottom: 1px solid #d5dfd9; }
+.answerGrid article:nth-child(2n) { padding-left: 28px; padding-right: 0; border-left: 1px solid #d5dfd9; }
+.answerGrid h2 { font-size: 18px; font-weight: 550; line-height: 1.35; margin: 0 0 12px; }
+.answerGrid p, .answerGrid li { font-size: 13px; line-height: 1.85; color: #4d5b66; }
+.answerGrid ul { list-style: disc; padding-left: 18px; margin-top: 10px; }
+.answerGrid .source { font-size: 11px; margin-top: 10px; color: #65717b; }
+.answerGrid .source a { color: #147ca8; text-decoration: underline; }
+@media (max-width: 800px) {
+  .answerGrid { grid-template-columns: 1fr; }
+  .answerGrid article, .answerGrid article:nth-child(2n) { padding: 24px 0; border-left: 0; }
+}
+.questionTitle { font: inherit; margin: 0; letter-spacing: inherit; }

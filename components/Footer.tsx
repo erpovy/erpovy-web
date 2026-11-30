@@ -18,8 +18,9 @@ export function Footer() {
               <Image
                 src={siteConfig.logoWhite}
                 alt="Erpovy"
-                fill
-                className="object-contain object-left"
+                width={123}
+                height={32}
+                className="h-8 w-auto object-contain object-left"
               />
             </Link>
             <p className="text-slate-300 text-sm max-w-sm leading-relaxed">

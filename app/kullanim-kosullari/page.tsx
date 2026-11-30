@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     title: "Kullanım Koşulları ve Hizmet Sözleşmesi | Erpovy Bulut ERP",
     description: "Erpovy platformu kullanım ve hizmet şartları sözleşmesi, lisanslama esasları, SLA garantisi, kullanıcı yükümlülükleri ve veri mülkiyeti hakları.",
     alternates: {
-        canonical: "https://www.erpovy.com/kullanim-kosullari",
+        canonical: "https://www.erpovy.com/kullanim-kosullari/",
     },
 };
 export default function Page() {

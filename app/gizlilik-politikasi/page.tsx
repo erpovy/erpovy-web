@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     title: "Gizlilik Politikası | Erpovy Veri Güvenliği ve Taahhütler",
     description: "Erpovy platformunun kişisel ve kurumsal veri güvenliği ilkeleri, 256-Bit SSL şifreleme altyapısı, çerez politikası ve resmi gizlilik taahhütleri metni.",
     alternates: {
-        canonical: "https://www.erpovy.com/gizlilik-politikasi",
+        canonical: "https://www.erpovy.com/gizlilik-politikasi/",
     },
 };
 export default function Page() {

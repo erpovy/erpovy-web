@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     title: "KVKK Aydınlatma Metni ve Veri Güvenliği | Erpovy Bulut ERP",
     description: "6698 sayılı KVKK uyarınca Erpovy kişisel verilerin işlenmesi, saklanması, güvenliği ve veri sahiplerinin kanuni haklarına ilişkin resmi aydınlatma metni.",
     alternates: {
-        canonical: "https://www.erpovy.com/kvkk",
+        canonical: "https://www.erpovy.com/kvkk/",
     },
 };
 export default function Page() {
@@ -21,6 +21,9 @@ export default function Page() {
                 </h2>
                 <p>
                   6698 sayılı Kişisel Verilerin Korunması Kanunu (&quot;KVKK&quot;) uyarınca, Erpovy Bulut Kurumsal Yazılım Teknolojileri A.Ş. (&quot;Erpovy&quot; veya &quot;Şirket&quot;) olarak, veri sorumlusu sıfatıyla, kişisel verilerinizin güvenliğine ve gizliliğine azami hassasiyet göstermekteyiz.
+                </p>
+                <p className="mt-3 text-xs text-slate-500">
+                  Kaynak: <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6698&MevzuatTur=1&MevzuatTertip=5" target="_blank" rel="noopener noreferrer" className="text-[#1992d1] underline">6698 sayılı Kişisel Verilerin Korunması Kanunu (mevzuat.gov.tr)</a>
                 </p>
               </div>
 
