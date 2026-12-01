@@ -195,3 +195,4 @@
   .answerGrid article, .answerGrid article:nth-child(2n) { padding: 24px 0; border-left: 0; }
 }
 .questionTitle { font: inherit; margin: 0; letter-spacing: inherit; }
+.lastUpdated { font-size: 11px; color: #65717b; margin: -20px 0 25px; }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { InnerPage } from "@/components/InnerPage";
+import { InnerPage, LastUpdated } from "@/components/InnerPage";
 import s from "@/components/InnerPages.module.css";
 import { Lock, FileText } from "lucide-react";
 export const metadata: Metadata = {
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     },
 };
 export default function Page() {
-    return (<InnerPage label="Gizlilik politikası" title="Gizlilik politikası" accent="Bilginiz dahilinde." description="Gizliliğiniz, veri güvenliği ve hizmetlerimizin kullanımına ilişkin bilgiler." closing={false}><section className={s.content}><div className={s.container}><nav className={s.legalNav} aria-label="Yasal belgeler"><Link href="/gizlilik-politikasi/">Gizlilik politikası</Link><Link href="/kullanim-kosullari/">Kullanım koşulları</Link><Link href="/kvkk/">KVKK aydınlatma metni</Link></nav>
+    return (<InnerPage label="Gizlilik politikası" title="Gizlilik politikası" accent="Bilginiz dahilinde." description="Gizliliğiniz, veri güvenliği ve hizmetlerimizin kullanımına ilişkin bilgiler." closing={false}><section className={s.content}><div className={s.container}><nav className={s.legalNav} aria-label="Yasal belgeler"><Link href="/gizlilik-politikasi/">Gizlilik politikası</Link><Link href="/kullanim-kosullari/">Kullanım koşulları</Link><Link href="/kvkk/">KVKK aydınlatma metni</Link></nav><LastUpdated name="Gizlilik Politikası" path="/gizlilik-politikasi/" />
           <div className={s.legalBody}>
             <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200/90 shadow-md space-y-8 text-sm sm:text-base text-[#334155] leading-relaxed">
               <div>

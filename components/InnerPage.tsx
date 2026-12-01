@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { JsonLd } from "@/components/JsonLd";
+import { siteConfig } from "@/lib/siteConfig";
 import s from "./InnerPages.module.css";
 export interface QuickAnswer {
     question: string;
@@ -40,4 +42,10 @@ export function QuestionList({ items }: {
 
 function QuickAnswers({ items }: { items: QuickAnswer[] }) {
     return <section className={s.answers} aria-label="Kısaca"><div className={s.container}><div className={s.answerGrid}>{items.map(item => <article key={item.question}><h2>{item.question}</h2><p>{item.answer}</p>{item.list && <ul>{item.list.map(li => <li key={li}>{li}</li>)}</ul>}{item.source && <p className={s.source}>Kaynak: <a href={item.source.href} target="_blank" rel="noopener noreferrer">{item.source.label}</a></p>}</article>)}</div></div></section>;
+}
+
+// Real date the legal texts were last changed (git history); update together with the text.
+const LEGAL_UPDATED = { iso: "2026-09-17", label: "17 Eylül 2026" };
+export function LastUpdated({ name, path }: { name: string; path: string }) {
+    return <><JsonLd data={{ "@context": "https://schema.org", "@type": "WebPage", name, url: `${siteConfig.siteUrl}${path}`, inLanguage: "tr-TR", datePublished: LEGAL_UPDATED.iso, dateModified: LEGAL_UPDATED.iso, publisher: { "@id": `${siteConfig.siteUrl}/#organization` } }} /><p className={s.lastUpdated}>Son güncelleme: <time dateTime={LEGAL_UPDATED.iso}>{LEGAL_UPDATED.label}</time></p></>;
 }
