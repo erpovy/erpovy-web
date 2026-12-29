@@ -26,11 +26,11 @@ export const PRICING_PLANS: PricingPlan[] = [
     badge: "KOBİ'ler İçin İdeal",
     color: "emerald",
     targetAudience:
-      "5 - 25 personeli olan, eski hantal masaüstü programlarından kurtulmak isteyen ticaret ve hizmet KOBİ'leri.",
+      "Finans, satış, satın alma ve stok takibini aynı yerde yöneten işletmeler.",
     annualPrice: "65.000 TL",
     annualPriceMin: 65000,
     annualPriceMax: 65000,
-    monthlyEquivalent: "~5.500 TL / ay",
+    monthlyEquivalent: "~5.417 TL / ay",
     monthlyNote: "Şirket için tek bir personelin aylık maliyetinden bile düşük!",
     usersIncluded: 3,
     setupCost: "20.000 TL (Tek Seferlik Kurulum & Veri Taşıma)",
@@ -39,7 +39,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     features: [
       "Muhasebe & Finans (Fatura, Kasa, Banka, Çek/Senet)",
       "Satış & Teklif Yönetimi",
-      "Satınalma & Tedarikçi Süreçleri",
+      "Satın Alma ve Tedarikçi Yönetimi",
       "Stok & Envanter Takibi",
       "Cari Hesaplar & Ekstre Takibi",
       "Temel CRM (Müşteri & İletişim Geçmişi)",
@@ -60,7 +60,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     annualPrice: "110.000 TL",
     annualPriceMin: 110000,
     annualPriceMax: 110000,
-    monthlyEquivalent: "~9.100 TL / ay",
+    monthlyEquivalent: "~9.167 TL / ay",
     monthlyNote: "Çok şubeli ve çok depolu operasyonlar için eksiksiz güç.",
     usersIncluded: 5,
     additionalUserPrice: "6.000 TL + KDV / yıl",
@@ -91,7 +91,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     annualPrice: "220.000 TL",
     annualPriceMin: 220000,
     annualPriceMax: 220000,
-    monthlyEquivalent: "~18.300 TL / ay",
+    monthlyEquivalent: "~18.333 TL / ay",
     monthlyNote: "Üretimden pazaryerine anahtar teslim dijital kurumsallaşma.",
     usersIncluded: 10,
     additionalUserPrice: "Özel Tekliflendirilir",
@@ -210,6 +210,7 @@ export interface ModuleMatrixRow {
 }
 
 export const DETAILED_MODULE_MATRIX: ModuleMatrixRow[] = [
+  { name: "Yıllık lisans (KDV hariç)", category: "Genel", standart: PRICING_PLANS[0].annualPrice, professional: PRICING_PLANS[1].annualPrice, enterprise: PRICING_PLANS[2].annualPrice },
   { name: "Kullanıcı Sayısı", category: "Genel", standart: "3 Kullanıcı Dahil", professional: "5 Kullanıcı Dahil", enterprise: "10 Kullanıcı Dahil" },
   { name: "İlave Kullanıcı Desteği", category: "Genel", standart: "Ek paket ile", professional: "6.000 TL/yıl", enterprise: "Esnek Ölçeklenebilir" },
   { name: "Şube & Depo Desteği", category: "Genel", standart: "Tek Şube / Depo", professional: "Çoklu Şube & Depo", enterprise: "Sınırsız Şube & Depo" },
@@ -219,9 +220,11 @@ export const DETAILED_MODULE_MATRIX: ModuleMatrixRow[] = [
   { name: "Kasa & Banka Hareketleri", category: "Finans & Operasyon", standart: true, professional: true, enterprise: true },
   { name: "Cari Hesap & Borç/Alacak", category: "Finans & Operasyon", standart: true, professional: true, enterprise: true },
   { name: "Satış & Teklif Yönetimi", category: "Finans & Operasyon", standart: true, professional: true, enterprise: true },
-  { name: "Satınalma & Tedarikçi Süreçleri", category: "Finans & Operasyon", standart: true, professional: true, enterprise: true },
+  { name: "Satın Alma ve Tedarikçi Yönetimi", category: "Finans & Operasyon", standart: true, professional: true, enterprise: true },
   { name: "Stok & Envanter Takibi", category: "Finans & Operasyon", standart: true, professional: true, enterprise: true },
   
+  { name: "Yönetim raporları (BI)", category: "İleri Operasyon", standart: false, professional: true, enterprise: true },
+  { name: "Ek depolama (GB)", category: "İleri Operasyon", standart: "DMS ile eklenir", professional: "Ek ücretle", enterprise: "Ek ücretle" },
   { name: "Gelişmiş Depo (WMS / Raf / Barkod)", category: "İleri Operasyon", standart: false, professional: true, enterprise: true },
   { name: "Çoklu Şube Yönetimi", category: "İleri Operasyon", standart: false, professional: true, enterprise: true },
   { name: "Proje & Görev Yönetimi", category: "İleri Operasyon", standart: false, professional: true, enterprise: true },
@@ -237,11 +240,28 @@ export const DETAILED_MODULE_MATRIX: ModuleMatrixRow[] = [
   { name: "Özel API & Entegrasyon Desteği", category: "Üretim & Entegrasyon", standart: false, professional: false, enterprise: true },
 
   { name: "Rol Bazlı Yetkilendirme", category: "Güvenlik & Destek", standart: "Standart Roller", professional: "Gelişmiş Granüler", enterprise: "Tam Özel Rol Setleri" },
+  { name: "Destek Yönetimi (Help Desk)", category: "Güvenlik & Destek", standart: true, professional: true, enterprise: true },
   { name: "Destek Seviyesi", category: "Güvenlik & Destek", standart: "Bilet & E-Posta", professional: "Öncelikli Telefon & Canlı", enterprise: "Özel Müşteri Yöneticisi + SLA" },
   { name: "Kurulum & Canlıya Alma", category: "Güvenlik & Destek", standart: "20.000 TL", professional: "35.000 TL", enterprise: "60.000 TL" },
 ];
 
 export const PRICING_FAQ = [
+  {
+    question: "Kartla satın aldığımda ne öderim?",
+    answer: "Paket seçtiğinizde yıllık lisans bedeli ve KDV tahsil edilir. Kurulum ayrıca ücretlendirilir. Seçtiğiniz ek ürünleri ve KDV dahil toplamı ödeme öncesinde sepette görebilirsiniz.",
+  },
+  {
+    question: "Lisans yenileme ve kullanıcı sınırı nasıl çalışır?",
+    answer: "Otomatik tahsilat yapılmaz. Son 30 günde veya süre dolduğunda Aboneliğim ve Ödemeler sayfasından yenileyebilirsiniz. Kullanıcı sınırına ulaştığınızda mevcut hesaplar açık kalır. Yeni hesap için boş yer veya ek kullanıcı hakkı gerekir.",
+  },
+  {
+    question: "Paket dışında hangi modülleri ekleyebilirim?",
+    answer: "Lojistik, demirbaş, hukuk, eğitim, servis, restoran, okul ve tarım yönetimi gibi ek modülleri Modül Market’te inceleyebilirsiniz. Satışa açık seçenekleri ve şirketinize uygulanacak güncel fiyatları hesabınızda görebilirsiniz.",
+  },
+  {
+    question: "Paket almadan modül veya ek depolama alabilir miyim?",
+    answer: "Evet. Aktif ana paketiniz yoksa ayrı aldığınız ürünler bir yıl geçerlidir ve şirket erişim sürenizi uzatmaz. Kullanım için şirket erişiminiz açık olmalıdır. Ek depolama için Doküman Yönetimi (DMS) gerekir. Aktif paketiniz varsa ek ürünler kalan süreye göre ücretlendirilir.",
+  },
   {
     question: "Fiyatlara KDV dahil midir ve ödeme periyodu nasıldır?",
     answer:

@@ -9,16 +9,17 @@ import s from "./InnerPages.module.css";
 export function PricingDetails() {
     const [annual, setAnnual] = useState(true);
     return <>
-    <div className={s.priceToolbar}><p>İhtiyacınız kadar başlayın. İşinizle birlikte genişletin.</p><div className={s.segment} aria-label="Fiyat gösterimi"><button aria-pressed={annual} onClick={() => setAnnual(true)}>Yıllık lisans</button><button aria-pressed={!annual} onClick={() => setAnnual(false)}>Aylık karşılığı</button></div></div>
-    <div className={s.priceGrid}>{PRICING_PLANS.map((plan, index) => <article className={`${s.priceCard} ${index === 1 ? s.featured : ""}`} key={plan.id}>
+    <div className={s.priceToolbar}><p>Paketinizi seçin ve şirket hesabınızla giriş yapın.</p><div className={s.segment} aria-label="Fiyat gösterimi"><button aria-pressed={annual} onClick={() => setAnnual(true)}>Yıllık lisans</button><button aria-pressed={!annual} onClick={() => setAnnual(false)}>Aylık karşılığı</button></div></div>
+    <div className={s.priceGrid}>{PRICING_PLANS.map((plan, index) => <article id={plan.id} className={`${s.priceCard} ${index === 1 ? s.featured : ""}`} key={plan.id}>
       <div className={s.priceLabel}><span>0{index + 1} / {plan.tagline}</span>{index === 1 && <span>BÜYÜYEN EKİPLER</span>}</div>
       <h2>{plan.name.replace("Erpovy ", "")}</h2><p className={s.audience}>{["Temel finans, satış ve stok süreçlerini bir araya getiren işletmeler için.", "Birden fazla deposu, şubesi veya operasyon ekibi olan işletmeler için.", "Üretim ve kurumsal süreçlerini daha geniş kapsamda yöneten işletmeler için."][index]}</p>
       <div className={s.price}>{annual ? plan.annualPrice : new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 0 }).format(plan.annualPriceMin / 12) + " TL"}<small>/ {annual ? "yıl" : "ay"}</small></div><p className={s.priceNote}>+ KDV · {plan.usersIncluded} kullanıcı dahil</p>
-      <Link href={`/demo/?paket=${encodeURIComponent(plan.name)}`} className={index === 1 ? s.primary : s.outline}>Bu paketi görüşelim <ArrowUpRight size={18}/></Link>
+      <a href={`https://app.erpovy.com/billing?plan=${plan.id}#plan-${plan.id}`} className={plan.popular ? s.primary : s.outline} aria-label={`${plan.name} paketini uygulamada seç`}>Uygulamada seç <ArrowUpRight size={18}/></a>
+      <Link href={`/demo/?paket=${encodeURIComponent(plan.name)}`} className={s.planDemo}>Demo iste</Link>
       <div className={s.features}>{plan.features.map(feature => <span key={feature}><Check size={15}/>{feature}</span>)}</div>
       <div className={s.setup}><span>İLK KURULUM</span><p>{plan.setupCost}</p>{plan.additionalUserPrice && <small>Ek kullanıcı: {plan.additionalUserPrice}</small>}</div>
     </article>)}</div>
-    <p className={s.finePrint}>Faturalandırma yıllıktır. Aylık tutarlar yıllık lisansın 12 aya bölünmüş yaklaşık karşılığıdır; aylık ödeme planı değildir. Kurulum bedelleri ayrıca uygulanır.</p>
+    <p className={s.finePrint}>Kartla ödemede yıllık lisans ve KDV tek çekimde tahsil edilir. Kurulum bedeli ayrıdır. Aylık karşılık, yıllık bedelin 12 aya bölünmüş halidir. Yenileme işlemini siz başlatırsınız.</p>
     <div className={s.sectionHead}><div><span className={s.eyebrow}>AYRINTILARDA NETLİK</span><h2>Yan yana bakın.<br />İşinize göre karar verin.</h2></div><p>Modüller, kullanıcılar ve destek kapsamı.<br />Her paketin içeriği tek tabloda.</p></div>
     <div className={s.tableWrap} role="region" aria-label="Paket karşılaştırması, dar ekranda yatay kaydırılabilir" tabIndex={0}><table className={s.table}><caption>Erpovy paketlerinin özellik karşılaştırması</caption><thead><tr><th scope="col">Özellik ve kapsam</th><th scope="col">Standart</th><th scope="col">Professional</th><th scope="col">Enterprise</th></tr></thead><tbody>{DETAILED_MODULE_MATRIX.map(row => <tr key={row.name}><th scope="row"><small>{row.category}</small>{row.name}</th>{([row.standart, row.professional, row.enterprise]).map((value, i) => <td key={i}>{typeof value === "boolean" ? value ? <span className={s.included}><Check size={16}/><span className={s.srOnly}>Dahil</span></span> : <span aria-label="Dahil değil">—</span> : value}</td>)}</tr>)}</tbody></table></div>
   </>;

@@ -26,22 +26,23 @@
 .segment button { padding: 11px 17px; border: 0; background: transparent; color: #567074; font-size: 10px; border-radius: 4px; cursor: pointer; }
 .segment button[aria-pressed=true] { background: #fff; color: #162c40; box-shadow: 0 2px 4px #162c400b; }
 .priceGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.priceCard { padding: 27px; border: 1px solid #d5dfd9; border-radius: 6px; display: flex; flex-direction: column; }
+.priceCard { scroll-margin-top: 110px; padding: 27px; border: 1px solid #d5dfd9; border-radius: 6px; display: flex; flex-direction: column; }
 .featured { background: #eaf0eb; border-color: #77a4a2; }
 .priceLabel { display: flex; flex-wrap: wrap; gap: 9px; min-height: 30px; font-size: 8px; color: #597378; }
 .priceLabel > span:last-child:not(:first-child) { font-size: 7px; letter-spacing: .6px; }
+.planDemo { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; font-size: 13px; color: #225c56; text-decoration: underline; text-underline-offset: 3px; }
 .priceCard h2 { font-size: 26px; font-weight: 550; letter-spacing: -.7px; margin: 14px 0; }
 .audience { font-size: 11px; line-height: 1.8; min-height: 62px; color: #65717b; }
 .price { font-size: 34px; letter-spacing: -1.6px; font-weight: 550; margin-top: 22px; }
 .price small { font-size: 11px; letter-spacing: 0; color: #65717b; font-weight: 400; margin-left: 7px; }
-.priceNote { font-size: 10px; color: #65717b; margin: 7px 0 23px; }
+.priceNote { font-size: 12px; color: #65717b; margin: 7px 0 23px; }
 .features { display: grid; gap: 14px; padding: 26px 0; margin-top: 4px; }
-.features > span { display: flex; gap: 9px; font-size: 10px; line-height: 1.8; }
+.features > span { display: flex; gap: 9px; font-size: 12px; line-height: 1.8; }
 .features svg { flex-shrink: 0; color: #428477; margin-top: 2px; }
 .setup { border-top: 1px solid #d5dfd9; padding-top: 18px; margin-top: auto; }
 .setup > span { font-size: 8px; letter-spacing: 1px; color: #557379; }
 .setup p, .setup small { font-size: 10px; line-height: 1.8; margin-top: 6px; }
-.finePrint { display: block; font-size: 10px; line-height: 1.9; color: #65717b; margin-top: 20px; }
+.finePrint { display: block; font-size: 12px; line-height: 1.9; color: #65717b; margin-top: 20px; }
 .tableWrap { position: relative; overflow-x: auto; border: 1px solid #d5dfd9; border-radius: 6px; }
 .table { border-collapse: collapse; width: 100%; min-width: 740px; text-align: left; }
 .table caption { text-align: left; font-size: 12px; padding: 20px; background: #edf2ed; }
