@@ -20,7 +20,7 @@ export default function Page() {
                   1. Taraflar ve Kapsam
                 </h2>
                 <p>
-                  İşbu Kullanım ve Hizmet Şartları Sözleşmesi (&quot;Sözleşme&quot;), Erpovy Bulut Kurumsal Yazılım Teknolojileri A.Ş. (&quot;Hizmet Sağlayıcı&quot;) ile bu platforma kayıt olan, platformdan faydalanan tüzel ve/veya gerçek kişiler (&quot;Müşteri&quot; veya &quot;Kullanıcı&quot;) arasında akdedilmiştir. Erpovy sistemine kayıt olan veya oturum açan her kullanıcı işbu şartları peşinen kabul etmiş sayılır.
+                  İşbu Kullanım ve Hizmet Şartları Sözleşmesi (&quot;Sözleşme&quot;), Artovy Tasarım Ofisi - Yasin Tuğrul (&quot;Hizmet Sağlayıcı&quot;) ile bu platforma kayıt olan, platformdan faydalanan tüzel ve/veya gerçek kişiler (&quot;Müşteri&quot; veya &quot;Kullanıcı&quot;) arasında akdedilmiştir. Erpovy sistemine kayıt olan veya oturum açan her kullanıcı işbu şartları peşinen kabul etmiş sayılır.
                 </p>
               </div>
 
